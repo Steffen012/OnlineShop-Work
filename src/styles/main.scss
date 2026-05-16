@@ -1,0 +1,89 @@
+@import 'variables';
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  transition: background-color 0.3s, color 0.3s;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 60px;   
+}
+
+.product-card {
+  background: var(--card-bg);
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+  }
+
+  img {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 8px;
+  }
+}
+
+// Кастомные стили для кнопок пагинации (react-paginate)
+.pagination {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  padding: 0;
+  gap: 8px;
+  margin-top: 100px;
+
+  li {
+    cursor: pointer;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background-color: var(--card-bg);
+    transition: all 0.2s ease;
+
+    a {
+      display: block;
+      padding: 10px 16px;
+      color: var(--text-color);
+      text-decoration: none;
+      outline: none;
+    }
+
+    &:hover:not(.disabled) {
+      border-color: var(--accent-color);
+    }
+
+    &.active {
+      background-color: var(--accent-color);
+      border-color: var(--accent-color);
+      a {
+        color: #121212;
+        font-weight: bold;
+      }
+    }
+    
+    &.disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+  }
+}
